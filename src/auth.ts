@@ -68,13 +68,16 @@ export const {handlers , signIn , signOut , auth} = NextAuth({
           return true;
       },
     // using jwt callback
-    jwt({token , user}){
+    jwt({token , user,trigger,session}){
     if(user){
       token.id =user.id,
       token.name = user.name,
       token.email = user.email,
       token.role = user.role
       }
+     if(trigger == "update"){
+      token.role = session.role
+     }
      return token;
     },
       // here session callback is used to transfer data from token to session
