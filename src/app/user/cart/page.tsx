@@ -6,13 +6,15 @@ import {ArrowLeft,ShoppingBasket,Minus,Plus,Trash2} from 'lucide-react'
 import {motion,AnimatePresence} from 'motion/react'
 import { useSelector,useDispatch } from 'react-redux'
 import {RootState,AppDispatch} from '@/redux/store'
-import { increaseQuantity,decreaseQuantity,removeFromCart } from '@/redux/cartSlice'
+import { increaseQuantity, decreaseQuantity, removeFromCart } from '@/redux/cartSlice'
+import {useRouter} from 'next/navigation'
 
 
 function Cartpage() {
 
   const { cartData , subTotal , finalTotal, deliveryFee } = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch<AppDispatch>()
+  const navigate = useRouter()
   
   return (
     <div className='w-[95%] sm:w-[90%] md:w-[80%] mx-auto mt-8 mb-24 relative'>
@@ -111,7 +113,8 @@ function Cartpage() {
               </div>
               <motion.button
                 whileTap={{ scale: 0.95 }}
-                className = 'w-full mt-6 bg-green-600 text-white py-3 rounded-full hover:bg-green-700 font-semibold transition-all text-sm sm:text-base cursor-pointer'
+                onClick = {()=>navigate.push("/user/checkout")}
+                className='w-full mt-6 bg-green-600 text-white py-3 rounded-full hover:bg-green-700 font-semibold transition-all text-sm sm:text-base cursor-pointer'
               >
                 Proceed to Checkout
               </motion.button>
