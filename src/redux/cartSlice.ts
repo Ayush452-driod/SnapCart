@@ -22,8 +22,8 @@ interface ICartSlice {
 const initialState: ICartSlice = {
   cartData: [],
   subTotal: 0,
-  deliveryFee: 40,
-  finalTotal: 40
+  deliveryFee: 0,
+  finalTotal: 0
 };
 
 const calculateTotals = (state: ICartSlice) => {
@@ -32,25 +32,33 @@ const calculateTotals = (state: ICartSlice) => {
     0
   );
 
-  state.deliveryFee = state.subTotal > 100 ? 0 : 40;
+  state.deliveryFee =
+    state.cartData.length === 0
+      ? 0
+      : state.subTotal > 100
+      ? 0
+      : 40;
 
   state.finalTotal = state.subTotal + state.deliveryFee;
 };
 
 const cartSlice = createSlice({
-  name: "cart",
+  name: 'cart',
   initialState,
 
   reducers: {
     addToCart: (state, action: PayloadAction<IGrocery>) => {
       const existingItem = state.cartData.find(
-        i => i._id === action.payload._id
+        item => item._id === action.payload._id
       );
 
       if (existingItem) {
         existingItem.quantity += 1;
       } else {
-        state.cartData.push(action.payload);
+        state.cartData.push({
+          ...action.payload,
+          quantity: 1
+        });
       }
 
       calculateTotals(state);
@@ -58,7 +66,7 @@ const cartSlice = createSlice({
 
     increaseQuantity: (state, action: PayloadAction<string>) => {
       const item = state.cartData.find(
-        i => i._id === action.payload
+        item => item._id === action.payload
       );
 
       if (item) {
@@ -70,14 +78,14 @@ const cartSlice = createSlice({
 
     decreaseQuantity: (state, action: PayloadAction<string>) => {
       const item = state.cartData.find(
-        i => i._id === action.payload
+        item => item._id === action.payload
       );
 
       if (item && item.quantity > 1) {
         item.quantity -= 1;
       } else {
         state.cartData = state.cartData.filter(
-          i => i._id !== action.payload
+          item => item._id !== action.payload
         );
       }
 
@@ -86,13 +94,14 @@ const cartSlice = createSlice({
 
     removeFromCart: (state, action: PayloadAction<string>) => {
       state.cartData = state.cartData.filter(
-        i => i._id !== action.payload
+        item => item._id !== action.payload
       );
 
       calculateTotals(state);
     },
 
-    calculateTotals: (state) => {
+    clearCart: (state) => {
+      state.cartData = [];
       calculateTotals(state);
     }
   }
@@ -103,6 +112,7 @@ export const {
   increaseQuantity,
   decreaseQuantity,
   removeFromCart,
+  clearCart
 } = cartSlice.actions;
 
 export default cartSlice.reducer;
