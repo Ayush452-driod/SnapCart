@@ -88,7 +88,7 @@ function Nav({ user }: { user: IUser }) {
             <div className ='flex flex-col gap-3 font-medium mt-6'>
                 <Link href ={"/admin/add-grocery"} className ='flex items-center gap-3 p-3 rounded-lg bg-white/10 hover:bg-white/20 hover:pl-4 transition-all'>
                 <PlusCircle className ='w-5 h-5'/>
-                Add Grocery</Link>
+                Add Grocery</Link>  
                 <Link href ={""} className ='flex items-center gap-3 p-3 rounded-lg bg-white/10 hover:bg-white/20 hover:pl-4 transition-all'>
                 <Boxes className='w-5 h-5'/>
                 View Grocery</Link>
@@ -244,7 +244,7 @@ function Nav({ user }: { user: IUser }) {
                 {/* My Orders */}
                 {user.role == "user" &&
                  <Link
-                  href="/orders"
+                  href="/user/my-orders"
                   className="flex items-center gap-2 px-3 py-3 hover:bg-green-50 rounded-lg text-gray-700 font-medium"
                   onClick={() => setOpen(false)}
                 >
